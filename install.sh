@@ -14,3 +14,8 @@ launchctl bootout "${domain}/${label}" 2>/dev/null || true
 launchctl bootstrap "${domain}" "${target_plist}"
 
 echo "Installed ${label}. It runs now, every 30 minutes, and at every login."
+
+swiftbar_plugin_dir="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
+if [[ -n "${swiftbar_plugin_dir}" && -d "${swiftbar_plugin_dir}" ]]; then
+    ln -sf "$(cd "$(dirname "$0")" && pwd)/posture-menubar.1m.sh" "${swiftbar_plugin_dir}/posture-menubar.1m.sh"
+fi
